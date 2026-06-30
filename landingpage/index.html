@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wohnretter Capital — Immobilien 50 % unter Marktwert kaufen</title>
+<meta name="description" content="Buy-&-Flip-Methode: Immobilien bis zu 50 % unter Marktwert. Ab 200.000 €, dinglich im Grundbuch besichert. Zugang zu aktuellen Objekten anfragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800;900&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --y:#ffec00; --yd:#f5d800; --yl:#fffbcc;
+    --ink:#14140f; --ink2:#2a2a22; --mut:#5f5f56;
+    --bg:#ffffff; --bg2:#f6f6f1; --line:#e7e7e0;
+    --head:'Albert Sans',system-ui,sans-serif;
+    --body:'Alegreya Sans','Albert Sans',system-ui,sans-serif;
+    --r:24px; --r-sm:14px; --pill:60px;
+    --shadow:0 18px 50px rgba(20,20,15,.10);
+    --shadow-sm:0 6px 20px rgba(20,20,15,.07);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--bg2);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4,.head{font-family:var(--head);font-weight:800;line-height:1.04;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .y{color:var(--ink);background:linear-gradient(transparent 62%,var(--y) 62%);padding:0 .06em}
+  .em{position:relative;white-space:nowrap}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--head);font-weight:800;font-size:1.02rem;
+    background:var(--y);color:var(--ink);border:none;border-radius:var(--pill);padding:16px 30px;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;box-shadow:var(--shadow-sm)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(245,216,0,.5);background:var(--yd)}
+  .btn--dark{background:var(--ink);color:var(--y)}
+  .btn--dark:hover{background:#000;box-shadow:0 12px 30px rgba(20,20,15,.35)}
+  .btn--block{width:100%;justify-content:center}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,246,241,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--head);font-weight:900;font-size:1.18rem;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+  .logo .dot{width:14px;height:14px;background:var(--y);border-radius:4px;display:inline-block;box-shadow:0 0 0 3px rgba(255,236,0,.25)}
+  .logo small{font-weight:600;color:var(--mut);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+  .nav .btn{padding:11px 22px;font-size:.92rem}
+  .nav-links{display:flex;gap:28px;font-family:var(--head);font-weight:600;font-size:.92rem}
+  .nav-links a{color:var(--ink2);transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{padding:60px 0 70px;position:relative}
+  .hero::before{content:"";position:absolute;top:-120px;right:-160px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(255,236,0,.55),transparent 62%);filter:blur(10px);z-index:0;pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:start;position:relative;z-index:1}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:.82rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);background:#fff;border:1px solid var(--line);
+    padding:8px 16px;border-radius:var(--pill);box-shadow:var(--shadow-sm)}
+  .eyebrow b{color:var(--ink);background:var(--y);padding:1px 8px;border-radius:20px;font-weight:800}
+  h1{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:900;margin:22px 0 16px}
+  .hero p.sub{font-size:1.22rem;color:var(--ink2);max-width:30ch;font-weight:500}
+  .hero .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 18px;font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--ink2)}
+  .hero .meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero .meta .ck{width:20px;height:20px;background:var(--ink);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--y);font-size:.72rem;flex:0 0 auto}
+
+  /* form card */
+  .formcard{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:30px 28px 26px;border:1px solid var(--line);position:relative}
+  .formcard .tag{position:absolute;top:-14px;left:24px;background:var(--ink);color:var(--y);font-family:var(--head);font-weight:800;
+    font-size:.78rem;letter-spacing:.04em;padding:7px 16px;border-radius:var(--pill)}
+  .formcard h3{font-size:1.4rem;margin:8px 0 4px;font-weight:800}
+  .formcard .lead{color:var(--mut);font-size:.96rem;margin-bottom:18px}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-family:var(--head);font-weight:600;font-size:.82rem;margin-bottom:6px;color:var(--ink2)}
+  .field input,.field select{width:100%;font-family:var(--body);font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);
+    border-radius:var(--r-sm);background:var(--bg2);color:var(--ink);transition:border-color .15s,box-shadow .15s;outline:none}
+  .field input:focus,.field select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,236,0,.45);background:#fff}
+  .formcard .fine{font-size:.76rem;color:var(--mut);margin-top:12px;line-height:1.45}
+  .formcard .trust{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.82rem;color:var(--ink2);font-family:var(--head);font-weight:600}
+  .ok-msg{display:none;text-align:center;padding:18px 6px}
+  .ok-msg .big{font-family:var(--head);font-weight:800;font-size:1.3rem;margin:10px 0 6px}
+
+  /* section base */
+  section.block{padding:84px 0}
+  .sec-head{max-width:62ch;margin-bottom:44px}
+  .sec-head .kick{font-family:var(--head);font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(2rem,4.2vw,3rem)}
+  .sec-head p{font-size:1.12rem;color:var(--ink2);margin-top:14px}
+
+  /* margin visual */
+  .margin{background:var(--ink);color:#fff;border-radius:var(--r);padding:48px 44px;position:relative;overflow:hidden}
+  @media(max-width:600px){.margin{padding:34px 22px}}
+  .margin .kick{color:var(--yl)}
+  .margin h2{color:#fff}
+  .bars{margin-top:36px;display:flex;flex-direction:column;gap:20px}
+  .bar-row .lab{font-family:var(--head);font-weight:600;font-size:.92rem;color:rgba(255,255,255,.7);margin-bottom:7px;display:flex;justify-content:space-between}
+  .bar{height:62px;border-radius:14px;display:flex;align-items:center;padding:0 22px;font-family:var(--head);font-weight:800;font-size:1.5rem;position:relative}
+  .bar.market{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.22);width:100%}
+  .bar.buy{background:#fff;color:var(--ink);width:50%;min-width:fit-content}
+  .bar-wrap{position:relative;display:flex}
+  .bar-gap{position:absolute;right:0;top:0;height:62px;width:50%;background:var(--y);border-radius:14px;display:flex;flex-direction:column;justify-content:center;padding:0 22px;color:var(--ink)}
+  .bar-gap .g1{font-family:var(--head);font-weight:800;font-size:1.05rem;line-height:1.1}
+  .bar-gap .g2{font-size:.82rem;font-weight:600;opacity:.8}
+  @media(max-width:600px){.bar{font-size:1.1rem;height:56px}.bar-gap{height:56px}.bar-gap .g1{font-size:.9rem}}
+  .margin .note{margin-top:24px;font-size:.86rem;color:rgba(255,255,255,.55)}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:780px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .step .n{font-family:var(--head);font-weight:900;font-size:2.6rem;color:var(--y);-webkit-text-stroke:1.5px var(--ink);line-height:1}
+  .step h3{font-size:1.3rem;margin:14px 0 8px}
+  .step p{color:var(--ink2);font-size:.98rem}
+
+  /* why cards */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:780px){.why{grid-template-columns:1fr}}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+  .card .ic{width:46px;height:46px;border-radius:13px;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px}
+  .card h3{font-size:1.16rem;margin-bottom:7px}
+  .card p{color:var(--ink2);font-size:.96rem}
+
+  /* security strip */
+  .sec-strip{background:var(--y);border-radius:var(--r);padding:40px 38px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  @media(max-width:780px){.sec-strip{grid-template-columns:1fr;padding:30px 24px}}
+  .sec-strip .it .big{font-family:var(--head);font-weight:900;font-size:2.5rem;line-height:1}
+  .sec-strip .it p{font-weight:600;margin-top:6px;font-size:.98rem}
+
+  /* example object */
+  .obj{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
+  @media(max-width:780px){.obj{grid-template-columns:1fr}}
+  .obj .ph{background:linear-gradient(135deg,var(--y),var(--yd));min-height:330px;position:relative;display:flex;align-items:flex-end;padding:26px}
+  .obj .ph .badge{background:var(--ink);color:var(--y);font-family:var(--head);font-weight:800;padding:9px 18px;border-radius:var(--pill);font-size:.92rem}
+  .obj .ph svg{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+  .obj .body{padding:36px 34px 36px 0}
+  @media(max-width:780px){.obj .body{padding:0 24px 32px}}
+  .obj .body h3{font-size:1.5rem;margin-bottom:18px}
+  .deal{list-style:none}
+  .deal li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:1rem}
+  .deal li span:first-child{color:var(--mut)}
+  .deal li span:last-child{font-family:var(--head);font-weight:800}
+  .deal li.hl span:last-child{color:var(--ink);background:var(--y);padding:2px 10px;border-radius:8px}
+
+  /* founder */
+  .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+  @media(max-width:780px){.founder{grid-template-columns:1fr;gap:28px}}
+  .founder .pic{aspect-ratio:1;border-radius:var(--r);background:linear-gradient(135deg,var(--ink),#33332a);display:flex;align-items:center;justify-content:center;color:var(--y);font-family:var(--head);font-weight:900;font-size:4rem;box-shadow:var(--shadow)}
+  .founder blockquote{font-family:var(--head);font-weight:700;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2}
+  .founder .who{margin-top:18px;color:var(--mut);font-weight:600}
+
+  /* faq */
+  .faq{max-width:820px;margin:0 auto}
+  .qa{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);margin-bottom:12px;overflow:hidden}
+  .qa summary{list-style:none;cursor:pointer;padding:20px 24px;font-family:var(--head);font-weight:700;font-size:1.06rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary .pl{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:transform .2s}
+  .qa[open] summary .pl{transform:rotate(45deg)}
+  .qa .ans{padding:0 24px 22px;color:var(--ink2);font-size:1rem}
+
+  /* final cta */
+  .final{background:var(--ink);color:#fff;border-radius:var(--r);padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+  .final::after{content:"";position:absolute;width:380px;height:380px;background:radial-gradient(circle,rgba(255,236,0,.4),transparent 65%);bottom:-160px;left:-120px}
+  .final h2{color:#fff;font-size:clamp(2rem,4.5vw,3rem);position:relative}
+  .final p{color:rgba(255,255,255,.8);font-size:1.15rem;max-width:48ch;margin:16px auto 30px;position:relative}
+  .final .btn{position:relative;font-size:1.1rem;padding:18px 38px}
+
+  /* footer */
+  footer{padding:54px 0 40px;color:var(--mut);font-size:.9rem}
+  footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:26px}
+  footer a:hover{color:var(--ink)}
+  .risk{background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:18px 20px;font-size:.8rem;line-height:1.55;color:var(--mut)}
+  .risk b{color:var(--ink2)}
+
+  /* reveal animation */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* hero visual */
+  .hero-visual{position:relative}
+  .hero-img{width:100%;aspect-ratio:16/9;margin-top:30px;border-radius:var(--r);box-shadow:var(--shadow);background-size:cover;background-position:center;border:1px solid var(--line)}
+  .float-badge{position:absolute;bottom:-22px;left:-22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 22px;box-shadow:var(--shadow)}
+  .float-badge .fb-k{font-family:var(--head);font-weight:600;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .float-badge .fb-v{font-family:var(--head);font-weight:900;font-size:2.1rem;line-height:1.05;background:linear-gradient(transparent 60%,var(--y) 60%);display:inline-block;padding:0 4px}
+  .float-badge .fb-s{font-size:.82rem;color:var(--ink2)}
+  @media(max-width:920px){.float-badge{left:auto;right:18px}}
+
+  /* inline quiz card */
+  .quizcard{position:sticky;top:88px}
+  @media(max-width:920px){.quizcard{position:static}}
+  .quiz-inline{background:#fff;width:100%;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+  .qmins{font-family:var(--head);font-weight:700;font-size:.8rem;color:var(--mut)}
+  .quiz-top{padding:20px 26px 0;display:flex;align-items:center;justify-content:space-between}
+  .quiz-top .qlogo{font-family:var(--head);font-weight:900;font-size:1rem;display:flex;align-items:center;gap:8px}
+  .quiz-top .qlogo .dot{width:12px;height:12px;background:var(--y);border-radius:4px}
+  .quiz-close{background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--mut);line-height:1;padding:4px}
+  .progress{height:6px;background:var(--line);border-radius:6px;margin:16px 26px 0;overflow:hidden}
+  .progress > i{display:block;height:100%;width:0;background:var(--y);border-radius:6px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+  .quiz-body{padding:24px 26px 26px;overflow-y:auto}
+  .qstep{display:none;animation:fade .35s ease}
+  .qstep.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  .qcount{font-family:var(--head);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .qstep h3{font-family:var(--head);font-weight:800;font-size:1.5rem;margin:8px 0 20px;line-height:1.12}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:var(--r-sm);padding:16px 18px;margin-bottom:11px;cursor:pointer;font-family:var(--body);font-size:1.02rem;transition:border-color .15s,transform .12s,background .15s}
+  .opt:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .opt .mk{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:transparent;transition:all .15s}
+  .opt:hover .mk{border-color:var(--ink)}
+  .opt.sel{border-color:var(--ink);background:var(--yl)}
+  .opt.sel .mk{background:var(--ink);border-color:var(--ink);color:var(--y)}
+  .qfield{margin-bottom:12px}
+  .qfield label{display:block;font-family:var(--head);font-weight:600;font-size:.82rem;margin-bottom:6px;color:var(--ink2)}
+  .qfield input{width:100%;font-family:var(--body);font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  .qfield input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,236,0,.45)}
+  .quiz-foot{padding:16px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--bg2)}
+  .qback{background:none;border:none;color:var(--mut);font-family:var(--head);font-weight:600;cursor:pointer;font-size:.92rem}
+  .qback[disabled]{opacity:0;pointer-events:none}
+  .qfine{font-size:.72rem;color:var(--mut);margin-top:10px;text-align:center}
+  /* quiz result */
+  .qresult{text-align:center;padding:14px 4px}
+  .qresult .ricon{font-size:3rem}
+  .qresult h3{font-size:1.7rem;margin:10px 0 8px}
+  .qresult p{color:var(--ink2);margin-bottom:8px}
+  .qresult .tagline{display:inline-block;font-family:var(--head);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:var(--pill);margin-bottom:14px}
+  .tagline.hot{background:var(--y);color:var(--ink)}
+  .tagline.warm{background:var(--ink);color:var(--y)}
+  .tagline.nurture{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><span class="dot"></span>Wohnretter <small>Capital</small></div>
+    <nav class="nav-links">
+      <a href="#modell">Modell</a>
+      <a href="#warum">Warum möglich</a>
+      <a href="#sicherheit">Sicherheit</a>
+      <a href="#beispiel">Beispiel</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn" onclick="openQuiz()">Zugang anfragen</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid" id="zugang">
+    <div class="rv in">
+      <span class="eyebrow"><b>Buy &amp; Flip</b> Direktinvestment in Immobilien</span>
+      <h1>Immobilien <span class="y">50 % unter Marktwert</span> kaufen.</h1>
+      <p class="sub">Ab 200.000 € · die Buy-&amp;-Flip-Methode. Der Einkaufsrabatt ist Ihre Sicherheit – und Ihre Rendite.</p>
+      <div class="meta">
+        <span><span class="ck">✓</span> Dinglich im Grundbuch</span>
+        <span><span class="ck">✓</span> Ein Investor, ein Objekt</span>
+        <span><span class="ck">✓</span> 12–36 Monate Laufzeit</span>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img" style="background-image:url('assets/hero.png')"></div>
+        <div class="float-badge">
+          <div class="fb-k">Ø Sicherheitspuffer</div>
+          <div class="fb-v">~48&nbsp;%</div>
+          <div class="fb-s">zum Gutachterwert</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quizcard rv in" id="quizcard">
+      <div class="quiz-inline">
+        <div class="quiz-top">
+          <span class="qlogo"><span class="dot"></span>Investoren-Check</span>
+          <span class="qmins">⏱ 60 Sek.</span>
+        </div>
+        <div class="progress"><i id="qbar"></i></div>
+        <div class="quiz-body" id="quizBody"><!-- steps injected --></div>
+        <div class="quiz-foot">
+          <button class="qback" id="qback" onclick="quizBack()" disabled>← Zurück</button>
+          <span class="qcount" id="qcount"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARGIN VISUAL -->
+<section class="block" id="modell" style="padding-top:20px">
+  <div class="wrap">
+    <div class="margin rv">
+      <span class="kick head" style="font-family:var(--head);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem">Das Prinzip</span>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.7rem);margin-top:12px">Die Differenz ist Ihr Gewinn.</h2>
+      <div class="bars">
+        <div class="bar-row">
+          <div class="lab"><span>Marktwert</span></div>
+          <div class="bar market">400.000 €</div>
+        </div>
+        <div class="bar-row">
+          <div class="lab"><span>Ankauf durch Wohnretter</span></div>
+          <div class="bar-wrap">
+            <div class="bar buy">200.000 €</div>
+            <div class="bar-gap">
+              <span class="g1">Die Differenz</span>
+              <span class="g2">= Ihre Sicherheit + Rendite</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Beispielrechnung. Werte sind objektabhängig und keine Garantie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">So funktioniert Buy &amp; Flip</span>
+      <h2>Kaufen. Aufwerten. Verkaufen.</h2>
+      <p>Der Gewinn entsteht beim Einkauf – nicht erst beim Verkauf.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>Ankauf</h3><p>Wir kaufen ein konkretes Objekt bis zu 50 % unter Marktwert – aus Notlagen, vor der Zwangsversteigerung.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>Aufwertung</h3><p>Das Objekt wird strukturiert, geprüft und für den Wiederverkauf vorbereitet. Ihr Kapital ist dinglich besichert.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Verkauf</h3><p>Beim Verkauf zum Marktwert wird die Differenz realisiert – die Quelle Ihrer objektabhängigen Zielrendite.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY POSSIBLE -->
+<section class="block" id="warum" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">Klingt zu gut? Hier ist der Grund.</span>
+      <h2>Warum 50 % unter Marktwert möglich sind.</h2>
+    </div>
+    <div class="why">
+      <div class="card rv"><div class="ic">🏠</div><h3>Eigentümer in Not</h3><p>Scheidung, Krankheit, Überschuldung – kurz vor der Zwangsversteigerung zählt für viele nur ein schneller, sicherer Verkauf.</p></div>
+      <div class="card rv"><div class="ic">⚡</div><h3>Schneller, diskreter Ankauf</h3><p>Wir kaufen verlässlich und diskret – und genau dafür weit unter dem Gutachterwert. Eine echte Win-win-Situation.</p></div>
+      <div class="card rv"><div class="ic">📈</div><h3>30+ Jahre Erfahrung</h3><p>Ein zweistelliges Millionen-Ankaufsvolumen pro Jahr und ein eingespieltes Team mit Marktzugang, den es nicht öffentlich gibt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section class="block" id="sicherheit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">Ihr Kapital zuerst</span>
+      <h2>Sicherheit, die im Grundbuch steht.</h2>
+      <p>Kein Pool, kein anonymes Sammelkonstrukt. Ein Investor, ein Objekt, ein Vertrag.</p>
+    </div>
+    <div class="sec-strip rv">
+      <div class="it"><div class="big">~48 %</div><p>struktureller Sicherheitspuffer zum Gutachterwert</p></div>
+      <div class="it"><div class="big">100 %</div><p>dinglich besichert durch Eintrag im Grundbuch</p></div>
+      <div class="it"><div class="big">1 : 1</div><p>ein Investor, ein Objekt, ein Vertrag – volle Transparenz</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLE OBJECT -->
+<section class="block" id="beispiel" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">Anonymisiertes Beispiel</span>
+      <h2>So sieht ein Objekt aus.</h2>
+    </div>
+    <div class="obj rv">
+      <div class="ph" style="background:url('assets/object.png') center/cover">
+        <span class="badge">Einfamilienhaus · Süddeutschland</span>
+      </div>
+      <div class="body">
+        <h3>Die Rechnung im Überblick</h3>
+        <ul class="deal">
+          <li><span>Gutachterwert</span><span>480.000 €</span></li>
+          <li><span>Ankaufspreis (45 %)</span><span>216.000 €</span></li>
+          <li><span>Gesamtinvestition</span><span>248.400 €</span></li>
+          <li class="hl"><span>Struktureller Puffer</span><span>48,25 %</span></li>
+        </ul>
+        <p class="note" style="color:var(--mut);font-size:.82rem;margin-top:14px">Beispiel. Objektabhängig, keine Garantie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="block" style="background:var(--bg2)">
+  <div class="wrap founder">
+    <div class="pic rv" style="background-image:url('assets/founder.png');background-size:cover;background-position:center top"></div>
+    <div class="rv">
+      <blockquote>„Ich zeige Ihnen das Objekt. Den Gutachterwert. Den Ankaufspreis. Alles. Dann treffen Sie Ihre Entscheidung — mit vollem Überblick."</blockquote>
+      <div class="who">Andreas Müller · Geschäftsführung Wohnretter Capital</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv" style="text-align:center;margin:0 auto 40px">
+      <span class="kick">Häufige Fragen</span>
+      <h2>Was Investoren wissen wollen.</h2>
+    </div>
+    <div class="faq">
+      <details class="qa rv" open><summary>Wie ist mein Kapital abgesichert? <span class="pl">+</span></summary><div class="ans">Ihr Investment wird dinglich über einen Eintrag im Grundbuch besichert. Durch den Ankauf weit unter Marktwert besteht zusätzlich ein struktureller Puffer von im Schnitt rund 48 % zum Gutachterwert.</div></details>
+      <details class="qa rv"><summary>Was ist die Mindestanlage? <span class="pl">+</span></summary><div class="ans">Das Direktinvestment beginnt bei 200.000 € pro Objekt – ein Investor, ein Objekt, ein Vertrag. Kein Pool.</div></details>
+      <details class="qa rv"><summary>Welche Laufzeit hat ein Investment? <span class="pl">+</span></summary><div class="ans">Typischerweise 12–36 Monate, abhängig vom Objekt und Verkaufszeitpunkt.</div></details>
+      <details class="qa rv"><summary>Welche Rendite ist möglich? <span class="pl">+</span></summary><div class="ans">Die Zielrendite ist objektabhängig und wird im persönlichen Gespräch anhand des konkreten Objekts transparent dargestellt. Eine Garantie gibt es nicht – es handelt sich um eine unternehmerische Beteiligung.</div></details>
+      <details class="qa rv"><summary>Wie läuft der erste Schritt ab? <span class="pl">+</span></summary><div class="ans">Sie fordern den Zugang an, erhalten ein anonymisiertes Muster-Exposé und ein unverbindliches Erstgespräch (45–60 Min.) mit der Geschäftsführung. Erst danach entscheiden Sie in Ruhe.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>Sehen Sie das nächste Objekt zuerst.</h2>
+      <p>Wir kaufen pro Quartal nur eine begrenzte Zahl an Objekten. Sichern Sie sich jetzt Ihren Zugang.</p>
+      <button class="btn" onclick="openQuiz()">Zugang zu aktuellen Objekten anfragen →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="logo"><span class="dot"></span>Wohnretter <small>Capital</small></div>
+      <div>capital@wohnretter.de · 07229 9999 100</div>
+      <div><a href="#">Impressum</a> · <a href="#">Datenschutz</a></div>
+    </div>
+    <div class="risk">
+      <b>Risikohinweis:</b> Bei dieser Vermögensanlage handelt es sich um eine unternehmerische Beteiligung mit Risiken bis hin zum Totalverlust des eingesetzten Kapitals. Dargestellte Renditen sind objektabhängige Zielgrößen und keine Garantie. Diese Seite stellt keine Anlageberatung und kein öffentliches Angebot dar. Eine Investitionsentscheidung sollte nur auf Basis der vollständigen Vertrags- und Objektunterlagen sowie individueller rechtlicher und steuerlicher Prüfung erfolgen.
+    </div>
+    <p style="margin-top:18px">© 2026 Wohnretter Capital. Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%3,3)*70)+'ms';io.observe(el)});
+
+  /* ---------- QUIZ FUNNEL ---------- */
+  // Each option carries points for lead scoring. "disqualify" hard-gates below the 200k minimum.
+  const QUIZ=[
+    {key:'erfahrung',q:'Haben Sie bereits in Immobilien investiert?',opts:[
+      {t:'Ja, mehrfach',p:2},{t:'Ja, einmal',p:1},{t:'Nein, noch nicht',p:0}]},
+    {key:'eigenkapital',q:'Wie viel Eigenkapital können Sie für Ihr Investment mitbringen?',opts:[
+      {t:'Unter 200.000 €',p:0,disqualify:true},{t:'200.000 – 350.000 €',p:2},
+      {t:'350.000 – 750.000 €',p:3},{t:'Über 750.000 €',p:4}]},
+    {key:'timing',q:'Wann möchten Sie investieren?',opts:[
+      {t:'Sofort – passendes Objekt vorausgesetzt',p:2},{t:'In den nächsten 3–6 Monaten',p:1},
+      {t:'Ich möchte mich erst informieren',p:0}]},
+    {key:'ziel',q:'Was ist Ihnen am wichtigsten?',opts:[
+      {t:'Kapitalsicherheit',p:1},{t:'Attraktive Rendite',p:1},{t:'Sachwert gegen Inflation',p:1}]},
+    {key:'kontakt',q:'Geschafft! Wohin dürfen wir Ihren Zugang senden?',contact:true}
+  ];
+  let step=0; const answers={};
+  const body=document.getElementById('quizBody'),
+        bar=document.getElementById('qbar'),back=document.getElementById('qback'),count=document.getElementById('qcount');
+
+  // Inline quiz: CTAs scroll to the always-visible quiz card
+  function openQuiz(){document.getElementById('quizcard').scrollIntoView({behavior:'smooth',block:'center'})}
+  function closeQuiz(){document.getElementById('zugang').scrollIntoView({behavior:'smooth',block:'start'})}
+  function quizReset(){step=0;for(const k in answers)delete answers[k];back.disabled=true;render()}
+  function quizBack(){if(step>0){step--;render()}}
+
+  function render(){
+    const s=QUIZ[step];
+    bar.style.width=((step)/(QUIZ.length-1)*100)+'%';
+    back.disabled=step===0;
+    count.textContent='Schritt '+(step+1)+' / '+QUIZ.length;
+    if(s.contact){
+      body.innerHTML=
+        '<div class="qstep active"><span class="qcount">Fast fertig</span><h3>'+s.q+'</h3>'+
+        '<div class="qfield"><label>Name</label><input id="c_name" type="text" placeholder="Ihr Name"></div>'+
+        '<div class="qfield"><label>Telefon</label><input id="c_tel" type="tel" placeholder="Für das Erstgespräch"></div>'+
+        '<div class="qfield"><label>E-Mail</label><input id="c_mail" type="email" placeholder="name@beispiel.de"></div>'+
+        '<button class="btn btn--block" style="margin-top:8px" onclick="finishQuiz()">Zugang anfragen →</button>'+
+        '<p class="qfine">🔒 Unverbindlich &amp; vertraulich. Mit dem Absenden stimmen Sie der Kontaktaufnahme zu.</p></div>';
+      return;
+    }
+    let html='<div class="qstep active"><span class="qcount">Frage '+(step+1)+' von '+(QUIZ.length-1)+'</span><h3>'+s.q+'</h3>';
+    s.opts.forEach((o,i)=>{
+      const sel=answers[s.key]&&answers[s.key].t===o.t?' sel':'';
+      html+='<button class="opt'+sel+'" onclick="pick('+step+','+i+')"><span class="mk">✓</span>'+o.t+'</button>';
+    });
+    html+='</div>';
+    body.innerHTML=html;
+  }
+  function pick(si,oi){
+    const s=QUIZ[si];answers[s.key]=s.opts[oi];
+    render(); // reflect selection
+    setTimeout(()=>{ if(step<QUIZ.length-1){step++;render()} },180);
+  }
+
+  function score(){
+    let pts=0,dq=false;
+    QUIZ.forEach(s=>{const a=answers[s.key];if(a){pts+=a.p||0;if(a.disqualify)dq=true}});
+    let verdict;
+    if(dq) verdict='nurture';            // unter 200k Mindestanlage
+    else if(pts>=6) verdict='hot';
+    else if(pts>=3) verdict='warm';
+    else verdict='nurture';
+    return {pts,verdict};
+  }
+
+  function finishQuiz(){
+    answers.name=(document.getElementById('c_name')||{}).value||'';
+    answers.tel=(document.getElementById('c_tel')||{}).value||'';
+    answers.mail=(document.getElementById('c_mail')||{}).value||'';
+    const res=score();
+    const lead={
+      antworten:{
+        erfahrung:answers.erfahrung&&answers.erfahrung.t,
+        eigenkapital:answers.eigenkapital&&answers.eigenkapital.t,
+        timing:answers.timing&&answers.timing.t,
+        ziel:answers.ziel&&answers.ziel.t
+      },
+      kontakt:{name:answers.name,telefon:answers.tel,email:answers.mail},
+      score:res.pts, bewertung:res.verdict, zeit:new Date().toISOString()
+    };
+    // SPEICHERN: localStorage + dataLayer (für CRM/Meta-Anbindung)
+    try{
+      const all=JSON.parse(localStorage.getItem('wohnretter_leads')||'[]');
+      all.push(lead);localStorage.setItem('wohnretter_leads',JSON.stringify(all));
+    }catch(e){}
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'lead_quiz_complete',lead:lead});
+    console.log('LEAD gespeichert →',lead);
+    // TODO: hier echte Übermittlung an CRM / Meta CAPI / Calendly anbinden (fetch POST mit "lead")
+
+    bar.style.width='100%';back.disabled=true;count.textContent='Ergebnis';
+    showResult(res.verdict, lead.kontakt.name);
+  }
+
+  function showResult(verdict,name){
+    const vorname=(name||'').trim().split(' ')[0];
+    let icon,tag,tagcls,head,txt,cta;
+    if(verdict==='nurture'){
+      icon='📩';tag='Vormerkung';tagcls='nurture';
+      head='Danke'+(vorname?', '+vorname:'')+'!';
+      txt='Unser Direktinvestment startet bei 200.000 € pro Objekt. Wir merken Sie vor und melden uns, sobald ein passendes Objekt verfügbar ist.';
+      cta='Verstanden';
+    }else{
+      icon='✅';
+      tag=verdict==='hot'?'Top-Profil':'Passendes Profil';
+      tagcls=verdict;
+      head='Sehr gut'+(vorname?', '+vorname:'')+' – das passt!';
+      txt='Auf Basis Ihrer Angaben passen Sie zu unserem Buy-&-Flip-Modell. Wir melden uns persönlich für Ihr Erstgespräch und senden Ihnen ein anonymisiertes Muster-Exposé.';
+      cta='Fertig';
+    }
+    body.innerHTML='<div class="qresult"><div class="ricon">'+icon+'</div>'+
+      '<span class="tagline '+tagcls+'">'+tag+'</span>'+
+      '<h3>'+head+'</h3><p>'+txt+'</p>'+
+      '<button class="btn" style="margin-top:10px" onclick="closeQuiz()">'+cta+'</button>'+
+      '<p class="qfine" style="margin-top:14px">Objektabhängig, keine Garantie. Es handelt sich um eine unternehmerische Beteiligung mit Risiken bis zum Totalverlust.</p></div>';
+  }
+  render(); // Quiz ist direkt auf der Startseite sichtbar (nicht hinter einem Button)
+</script>
+</body>
+</html>
